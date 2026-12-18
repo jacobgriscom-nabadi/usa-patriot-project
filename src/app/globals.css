@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy: #0b1f3a;
+  --navy-deep: #061428;
+  --crimson: #b22234;
+  --crimson-bright: #d62839;
+  --gold: #c9a227;
+  --gold-bright: #e8c547;
+  --gold-soft: #f0d78c;
+  --ivory: #f7f4ee;
+  --sky: #1a3a5c;
+  --background: var(--ivory);
+  --foreground: var(--navy-deep);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-crimson: var(--crimson);
+  --color-crimson-bright: var(--crimson-bright);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-soft: var(--gold-soft);
+  --color-ivory: var(--ivory);
+  --color-sky: var(--sky);
+  --font-display: var(--font-cinzel);
+  --font-sans: var(--font-source-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-source-sans), "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--gold) 45%, transparent);
+  color: var(--navy-deep);
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gold-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-rise {
+  animation: fade-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-rise-delay {
+  animation: fade-rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.animate-fade-rise-delay-2 {
+  animation: fade-rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--gold) 0%,
+    var(--gold-bright) 35%,
+    var(--gold-soft) 50%,
+    var(--gold-bright) 65%,
+    var(--gold) 100%
+  );
+  background-size: 200% 200%;
+  animation: gold-shimmer 6s ease-in-out infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-glow {
+  animation: soft-pulse 4.5s ease-in-out infinite;
+}
+
+.section-rule {
+  height: 2px;
+  width: 4.5rem;
+  background: linear-gradient(90deg, var(--crimson), var(--gold), var(--navy));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-rise,
+  .animate-fade-rise-delay,
+  .animate-fade-rise-delay-2,
+  .gold-shimmer,
+  .hero-glow {
+    animation: none;
+  }
+
+  .gold-shimmer {
+    color: var(--gold-bright);
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+  }
 }
