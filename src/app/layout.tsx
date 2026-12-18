@@ -60,9 +60,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cinzel.variable} ${sourceSans.variable} h-full antialiased`}
+      className={`${cinzel.variable} ${sourceSans.variable} h-full max-w-full overflow-x-hidden antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full max-w-full flex-col overflow-x-hidden">
+        {children}
+      </body>
     </html>
   );
 }
