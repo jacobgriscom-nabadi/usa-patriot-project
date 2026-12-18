@@ -2,16 +2,23 @@ import Image from "next/image";
 
 export function Hero() {
   return (
-    <section id="top" className="relative isolate bg-navy-deep">
-      {/* Full-bleed banner is the brand hero — no competing overlay copy */}
-      <div className="relative min-h-[72svh] w-full overflow-hidden sm:min-h-[85svh]">
+    <section
+      id="top"
+      className="relative isolate w-full max-w-full overflow-x-hidden bg-navy-deep"
+    >
+      {/*
+        Banner art is 1500×500 with brand elements at the horizontal edges.
+        Match that aspect so object-cover does not crop the seal or Capitol;
+        keep the image edge-to-edge within the viewport width.
+      */}
+      <div className="relative aspect-[3/1] w-full max-w-full overflow-hidden">
         <Image
           src="/images/header.jpg"
           alt="USA Patriot Project — Unite, Organize, Take Action"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[center_35%] sm:object-center"
+          className="object-cover object-center"
         />
         <div
           aria-hidden
