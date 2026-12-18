@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+const X_PROFILE = "https://x.com/USAPatriotProjt";
+
 export function Hero() {
   return (
     <section
@@ -35,22 +37,24 @@ export function Hero() {
 
       {/* Action band under the art keeps CTAs off the banner text */}
       <div className="border-t border-gold/25 bg-navy-deep">
-        <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-9">
+        <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-10">
           <p className="animate-fade-rise max-w-xl text-base leading-relaxed text-ivory/90 sm:text-lg">
-            Follow the movement on X and explore our public network on COMPART.
+            Explore our public COMPART network—then follow the movement on X.
           </p>
           <div className="animate-fade-rise-delay flex flex-wrap items-center gap-3">
             <a
-              href="#updates"
+              href="#network"
               className="rounded-sm bg-crimson px-6 py-3 text-sm font-semibold tracking-[0.12em] text-ivory uppercase shadow-[0_10px_30px_rgba(178,34,52,0.35)] transition hover:bg-crimson-bright"
             >
-              Latest Updates
+              View Network
             </a>
             <a
-              href="#network"
-              className="rounded-sm border border-gold/60 bg-navy/40 px-6 py-3 text-sm font-semibold tracking-[0.12em] text-gold-soft uppercase transition hover:border-gold-bright hover:bg-navy/60"
+              href={X_PROFILE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm border border-gold/70 bg-navy/40 px-6 py-3 text-sm font-semibold tracking-[0.12em] text-gold-soft uppercase transition hover:border-gold-bright hover:bg-navy/60"
             >
-              View Network
+              Follow on X
             </a>
           </div>
         </div>

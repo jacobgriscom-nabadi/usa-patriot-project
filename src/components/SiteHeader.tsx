@@ -1,7 +1,4 @@
-const links = [
-  { href: "#updates", label: "Updates" },
-  { href: "#network", label: "Network" },
-];
+const links = [{ href: "#network", label: "Network" }];
 
 export function SiteHeader() {
   return (
