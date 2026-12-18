@@ -1,6 +1,52 @@
-import Script from "next/script";
+"use client";
+
+import { useEffect, useRef } from "react";
+
+declare global {
+  interface Window {
+    twttr?: {
+      widgets: {
+        load: (element?: HTMLElement) => void;
+      };
+    };
+  }
+}
+
+function loadTwitterWidgets(container: HTMLElement) {
+  const boot = () => window.twttr?.widgets.load(container);
+
+  if (window.twttr?.widgets) {
+    boot();
+    return;
+  }
+
+  const existing = document.querySelector<HTMLScriptElement>(
+    'script[src="https://platform.twitter.com/widgets.js"]',
+  );
+
+  if (existing) {
+    existing.addEventListener("load", boot, { once: true });
+    // Script may already be loaded without twttr ready yet
+    boot();
+    return;
+  }
+
+  const script = document.createElement("script");
+  script.src = "https://platform.twitter.com/widgets.js";
+  script.async = true;
+  script.onload = boot;
+  document.body.appendChild(script);
+}
 
 export function XFeed() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
+    loadTwitterWidgets(node);
+  }, []);
+
   return (
     <section
       id="updates"
@@ -23,23 +69,34 @@ export function XFeed() {
           </a>{" "}
           for announcements, organizing notes, and community highlights.
         </p>
-        <div className="mt-10 overflow-hidden rounded-sm border border-gold/25 bg-ivory shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
+        <div
+          ref={containerRef}
+          className="mt-10 min-h-[620px] overflow-hidden rounded-sm border border-gold/25 bg-ivory p-2 shadow-[0_20px_60px_rgba(0,0,0,0.25)]"
+        >
           <a
             className="twitter-timeline"
-            data-height="620"
+            data-height="600"
             data-theme="light"
-            data-chrome="noheader nofooter transparent"
-            href="https://x.com/USAPatriotProjt"
+            data-chrome="nofooter noborders"
+            data-dnt="true"
+            href="https://twitter.com/USAPatriotProjt?ref_src=twsrc%5Etfw"
           >
             Posts by @USAPatriotProjt
           </a>
         </div>
+        <p className="mt-4 text-sm text-ivory/65">
+          Timeline not loading?{" "}
+          <a
+            href="https://x.com/USAPatriotProjt"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gold-soft underline decoration-gold/40 underline-offset-2 hover:text-gold-bright"
+          >
+            Open @USAPatriotProjt on X
+          </a>
+          .
+        </p>
       </div>
-      <Script
-        src="https://platform.twitter.com/widgets.js"
-        strategy="lazyOnload"
-        charSet="utf-8"
-      />
     </section>
   );
 }
