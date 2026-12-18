@@ -1,6 +1,4 @@
 export function SiteFooter() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="border-t border-gold/20 bg-navy-deep px-5 py-12 text-ivory/80 sm:px-8">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
@@ -34,7 +32,7 @@ export function SiteFooter() {
             Network powered by COMPART
           </a>
           <p className="mt-2 text-xs text-ivory/50">
-            © {year} USA Patriot Project. All rights reserved.
+            © USA Patriot Project. All rights reserved.
           </p>
         </div>
       </div>
